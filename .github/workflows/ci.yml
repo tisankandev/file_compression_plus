@@ -8,19 +8,34 @@ on:
 
 jobs:
   verify:
-    name: Analyze, format and test
-    runs-on: ubuntu-latest
+    name: Verify on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
 
+      - name: Show toolchain
+        run: flutter --version
+
       - name: Install dependencies
         run: flutter pub get
+
+      # The Flutter tool sometimes rewrites analysis_options.yaml during
+      # pub get, and it does so on some platforms and not others. That is
+      # harmless here, but print it so we can see what changed rather than
+      # guess. Never fails the build.
+      - name: Report any tool-generated changes
+        if: always()
+        run: git --no-pager diff --stat && git --no-pager diff
 
       - name: Check formatting
         run: dart format --output=none --set-exit-if-changed .
@@ -44,7 +59,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: subosito/flutter-action@v2
         with:
@@ -54,10 +69,13 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Publish dry run
-        run: flutter pub publish --dry-run
-
+      # pana is the real quality gate. It runs the same packaging validation
+      # as `pub publish --dry-run` and scores the package the way pub.dev
+      # will, without failing on a dirty working tree the way the publish
+      # dry run does. The dry run stays a manual release step, see
+      # CONTRIBUTING.md, because its git cleanliness check is meant for a
+      # person about to publish, not for a CI runner.
       - name: Run pana
         run: |
           dart pub global activate pana
-          dart pub global run pana --no-warning --exit-code-threshold 10 .
+          dart pub global run pana --no-warning --exit-code-threshold 0 .
