@@ -17,6 +17,7 @@
   <a href="https://github.com/Tisankan-dev/file_compression_plus/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Tisankan-dev/file_compression_plus/ci.yml?branch=main&style=flat-square&logo=github&label=CI" alt="CI status" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="license MIT" /></a>
   <a href="https://github.com/Tisankan-dev/file_compression_plus/issues"><img src="https://img.shields.io/github/issues/Tisankan-dev/file_compression_plus?style=flat-square&logo=github" alt="open issues" /></a>
+  <a href="https://buymeacoffee.com/tisankanj"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support%20this%20work-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee" /></a>
 </p>
 
 ```dart
